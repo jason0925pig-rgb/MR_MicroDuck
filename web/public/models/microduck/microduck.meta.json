@@ -1,0 +1,281 @@
+{
+  "name": "Microduck",
+  "units": "m",
+  "up": "+Y",
+  "forward": "+Z",
+  "size": [
+    0.14190632985830304,
+    0.2655271245025062,
+    0.1440473935706824
+  ],
+  "bboxMin": [
+    -0.07095381685495376,
+    0.013405012859020238,
+    -0.05063003365158078
+  ],
+  "bboxMax": [
+    0.07095251300334926,
+    0.27893213736152644,
+    0.09341735991910165
+  ],
+  "source": {
+    "repo": "https://github.com/pollen-robotics/microduck_rl",
+    "xml": "src/mjlab_microduck/robot/microduck/robot_walk.xml",
+    "licenseModels": "CC BY-NC-SA 4.0",
+    "licenseXml": "Apache-2.0",
+    "attribution": "Microduck by Pollen Robotics (https://github.com/pollen-robotics/microduck_rl); modified for WebXR: decimated, merged per link, converted to glTF"
+  },
+  "stats": {
+    "triangles": 188564,
+    "vertices": 94186,
+    "sourceTriangles": 647670,
+    "decimationRatio": 0.16,
+    "uniqueMeshes": 39
+  },
+  "joints": [
+    {
+      "name": "left_hip_yaw",
+      "body": "yaw2roll",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -0.4363323129985824,
+        0.5235987755982988
+      ],
+      "label": "左髋偏航"
+    },
+    {
+      "name": "left_hip_roll",
+      "body": "hip_l",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -0.3839724354387667,
+        0.38397243543873827
+      ],
+      "label": "左髋滚转"
+    },
+    {
+      "name": "left_hip_pitch",
+      "body": "upper_leg_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -1.5707963267949117,
+        1.5707963267948815
+      ],
+      "label": "左髋俯仰"
+    },
+    {
+      "name": "left_knee",
+      "body": "leg_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -1.5707963267948992,
+        1.570796326794894
+      ],
+      "label": "左膝"
+    },
+    {
+      "name": "left_ankle",
+      "body": "ankle_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -1.5707963267948992,
+        1.570796326794894
+      ],
+      "label": "左踝"
+    },
+    {
+      "name": "neck_pitch",
+      "body": "cable_guide",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -1.5707963267948966,
+        1.0471975511965976
+      ],
+      "label": "颈部俯仰"
+    },
+    {
+      "name": "head_pitch",
+      "body": "neck_pitch",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -1.5707963267949108,
+        1.5707963267948823
+      ],
+      "label": "头部俯仰"
+    },
+    {
+      "name": "head_yaw",
+      "body": "yaw_bearing_surface",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -2.967059728390409,
+        2.9670597283903115
+      ],
+      "label": "头部偏航"
+    },
+    {
+      "name": "head_roll",
+      "body": "bottom_head_shell",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -0.4363323129985753,
+        0.4363323129985895
+      ],
+      "label": "头部滚转"
+    },
+    {
+      "name": "mouth",
+      "body": "jaw",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -0.08726646259973068,
+        0.5235987755982846
+      ],
+      "label": "嘴巴"
+    },
+    {
+      "name": "right_hip_yaw",
+      "body": "yaw2roll_2",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -0.5235987755982988,
+        0.4363323129985824
+      ],
+      "label": "右髋偏航"
+    },
+    {
+      "name": "right_hip_roll",
+      "body": "hip_l_2",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -0.3839724354387525,
+        0.3839724354387525
+      ],
+      "label": "右髋滚转"
+    },
+    {
+      "name": "right_hip_pitch",
+      "body": "upper_leg_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -1.5707963267948966,
+        1.5707963267948966
+      ],
+      "label": "右髋俯仰"
+    },
+    {
+      "name": "right_knee",
+      "body": "leg_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -1.5707963267948966,
+        1.5707963267948966
+      ],
+      "label": "右膝"
+    },
+    {
+      "name": "right_ankle",
+      "body": "ankle_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -1.5707963267948983,
+        1.5707963267948948
+      ],
+      "label": "右踝"
+    }
+  ],
+  "actuators": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "mouth",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "servoNodes": [
+    "servo_trunk_base_0",
+    "servo_trunk_base_1",
+    "servo_yaw2roll_0",
+    "servo_upper_leg_left_0",
+    "servo_upper_leg_left_1",
+    "servo_leg_left_0",
+    "servo_cable_guide_0",
+    "servo_cable_guide_1",
+    "servo_yaw_bearing_surface_0",
+    "servo_bottom_head_shell_0",
+    "servo_bottom_head_shell_1",
+    "servo_yaw2roll_2_0",
+    "servo_upper_leg_right_0",
+    "servo_upper_leg_right_1",
+    "servo_leg_right_0"
+  ]
+}

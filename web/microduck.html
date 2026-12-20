@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Microduck · WebXR MR 演示</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(1200px 700px at 60% 35%, #16233d 0%, #0a1120 55%, #05080f 100%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    #app {
+      position: fixed;
+      inset: 0;
+    }
+    #duck-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    #hud {
+      position: fixed;
+      left: 20px;
+      top: 20px;
+      z-index: 20;
+      width: min(360px, calc(100vw - 32px));
+      background: rgba(11, 16, 28, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 20px;
+      padding: 20px 20px 16px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+    #hud h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    #hud h1 small {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #7dd3fc;
+      letter-spacing: 0.2px;
+    }
+    #status-line {
+      font-size: 12.5px;
+      color: #93c5fd;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    #xr-enter-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #xr-enter-btn:disabled {
+      background: #334155;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .actions button {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(30, 41, 59, 0.75);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .actions button:active { transform: translateY(1px); }
+    .tips {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.65;
+    }
+    .tips b { color: #fcd34d; font-weight: 600; }
+    #attribution {
+      position: fixed;
+      right: 12px;
+      bottom: 10px;
+      z-index: 20;
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.8);
+      text-align: right;
+      line-height: 1.5;
+      pointer-events: none;
+    }
+    #attribution a { color: rgba(147, 197, 253, 0.9); }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud">
+    <h1>🦆 Microduck<small>WebXR 机器人动物园 · 第 1 只 · 官方 PPO 策略驱动</small></h1>
+    <div id="status-line">正在加载 Microduck 模型与 RL 策略资源…</div>
+    <button id="xr-enter-btn" disabled>检测 WebXR 中...</button>
+    <div class="actions">
+      <button id="btn-rag">放抹布 (Q)</button>
+      <button id="btn-sit">坐 / 站 (C)</button>
+      <button id="btn-roll">前滚翻 (F)</button>
+      <button id="btn-push">推一把 (P)</button>
+      <button id="btn-reset">重置 (R)</button>
+    </div>
+    <button id="btn-voice" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid rgba(125,211,252,0.35);background:rgba(30,41,59,0.75);color:#e2e8f0;font-size:12px;font-weight:600;cursor:pointer;">🎤 启用语音（你好 / 金鸡独立 / 跳两下 / 转两圈 / 小鸭小鸭）</button>
+    <div id="voice-line" style="font-size:11.5px;color:#94a3b8;margin-top:8px;line-height:1.5;">语音识别：未启动（进入 MR 时自动加载）</div>
+    <div class="tips">
+      <b>MR 里（PICO 4 Ultra）：</b>右手单捏地面 = 放它下来 / 让它走过去 · 右手双捏 = 放一块抹布，它会走过去用嘴叼起来 ·
+      右手捏住它 = 抓起来，松手掉落（放到桌面 / 箱顶会站稳在上面）· 手从任意方向碰到它 = 物理接触推倒，看它自己翻身起来 ·
+      左手单捏 = 坐下 / 起立 · 左手双捏 = 前滚翻<br />
+      <b>语音（头显内离线识别）：</b>「你好」= 礼貌鞠躬 · 「金鸡独立」= 单脚站 · 「跳两下」= 原地跳两下 · 「金鸡独立」保持 2 秒 · 「转两圈」= 逆时针原地转两圈 · 「小鸭小鸭」= 点头张嘴叫一声，头顶显示“我在” · 轻轻摸头 = 官方 excited 情绪 + 真实叫声<br />
+      <b>桌面预览：</b>左键点地面让它走 · 按住它拖动再松手 = 抓起来丢下 · 按钮 / 快捷键同上
+    </div>
+  </div>
+
+  <div id="attribution">
+    Microduck 3D 模型与 RL 策略：Pollen Robotics（<a href="https://github.com/pollen-robotics/microduck_rl" target="_blank" rel="noreferrer">microduck_rl</a> ·
+    <a href="https://huggingface.co/pollen-robotics/microduck-policies" target="_blank" rel="noreferrer">microduck-policies</a>）
+    · 模型 CC BY-NC-SA 4.0 · 物理仿真 MuJoCo WASM
+  </div>
+
+  <script type="module" src="/src/microduck/main.ts"></script>
+</body>
+</html>

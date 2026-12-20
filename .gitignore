@@ -1,0 +1,31 @@
+# Node / Vite
+web/node_modules/
+web/dist/
+web/.vite/
+web/.tmp_test/
+web/*.log
+
+# Local tooling, virtual environments and upstream checkouts
+tools/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local source recordings and subtitle working files
+/*.mp4
+/*.mp3
+/*.ass
+/*.srt
+/assets/_check.jpg
+
+# ASR models: keep only the Chinese model used by the app
+web/public/models/microduck/asr/*.tar
+!web/public/models/microduck/asr/cn-small.tar
+web/public/models/microduck/asr/samples/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

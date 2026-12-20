@@ -1,0 +1,8 @@
+* text=auto
+*.mp4 binary
+*.wav binary
+*.glb binary
+*.bin binary
+*.stl binary
+*.wasm binary
+*.tar binary
